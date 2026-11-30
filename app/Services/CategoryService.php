@@ -8,7 +8,7 @@ class CategoryService
 {
     public function allCategories()
     {
-        $categories = Category::query()->paginate(5);
+        $categories = Category::latest()->paginate(5);
         return $categories;
     }
 

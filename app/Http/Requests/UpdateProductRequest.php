@@ -27,7 +27,7 @@ class UpdateProductRequest extends FormRequest
             'name'        => ['sometimes', 'string', 'max:255'],
             'description' => ['sometimes', 'string'],
             'quantity'    => ['sometimes', 'integer', 'min:0'],
-            'image_path'  => ['sometimes', 'string', 'mimes:jpg,jpeg,png,webp', 'max:255'],
+            'image'  => ['sometimes', 'file', 'mimes:jpg,jpeg,png,webp', 'max:255'],
         ];
     }
 }

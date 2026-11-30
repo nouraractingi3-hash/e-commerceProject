@@ -29,6 +29,7 @@ class ProductController extends Controller
      */
     public function store(StoreProductRequest $request)
     {
+
         $product = $this->productService->createProduct($request->validated());
         return response()->json([
             'message' => 'Product created successfully',

@@ -15,10 +15,11 @@ class ProductResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'name'          => $this->name,
             'description'   => $this->description,
             'quantity'      => $this->quantity,
-            'image_path'    => $this->image_path,
+            'image'    => $this->image,
             'category_name' => $this->category->name,
         ];
     }

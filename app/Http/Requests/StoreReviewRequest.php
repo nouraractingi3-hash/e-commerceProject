@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use Override;
 
 class StoreReviewRequest extends FormRequest
 {
@@ -14,6 +15,13 @@ class StoreReviewRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([
+            'user_id' => $this->user()->id,
+        ]);
     }
 
     /**
@@ -27,6 +35,7 @@ class StoreReviewRequest extends FormRequest
             'rating' => 'required|integer|between:1,5',
             'title' => 'required|string|max:255',
             'comment' => 'required|string',
+            'user_id' => 'required|exists:users,id'
         ];
     }
 }

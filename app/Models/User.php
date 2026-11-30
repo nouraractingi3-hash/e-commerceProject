@@ -29,13 +29,23 @@ class User extends Authenticatable
         ];
     }
 
-    public function products()
-    {
-        return $this->belongsToMany(Product::class, 'product_user');
-    }
-
     public function reviews()
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function addresses()
+    {
+        return $this->hasMany(Address::class);
+    }
+
+    public function carts()
+    {
+        return $this->hasMany(Cart::class);
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
     }
 }

@@ -8,35 +8,62 @@
         }
 
         .review-page-title {
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: -0.4px;
             margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, var(--nav-secondary), var(--nav-accent), #fff);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: navShine 6s linear infinite;
+        }
+
+        .page-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 18px;
         }
 
         /* ---------- Card ---------- */
         .review-card {
             border: 0;
-            border-radius: 14px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, .07);
+            border-radius: 22px;
             overflow: hidden;
+            color: var(--nav-text);
+            background: rgba(255, 255, 255, 0.06);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            backdrop-filter: blur(22px) saturate(150%);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            animation: revRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
 
         .review-card-header {
-            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            position: relative;
+            padding: 1.4rem 1.5rem;
             color: #fff;
-            padding: 1.25rem 1.5rem;
+            background:
+                linear-gradient(135deg, rgba(124, 92, 255, 0.4), rgba(255, 78, 205, 0.2) 60%, rgba(0, 212, 255, 0.2));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .review-card-header h4 {
             margin: 0;
-            font-weight: 600;
+            font-weight: 700;
+            color: #fff;
         }
 
         .review-card-header .review-category {
             display: inline-block;
-            margin-top: .4rem;
-            padding: .15rem .65rem;
-            font-size: .8rem;
-            background: rgba(255, 255, 255, .2);
+            margin-top: 0.5rem;
+            padding: 0.2rem 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #c4b5fd;
+            background: rgba(124, 92, 255, 0.18);
+            box-shadow: inset 0 0 0 1px rgba(124, 92, 255, 0.4);
             border-radius: 50px;
         }
 
@@ -51,23 +78,51 @@
 
         .review-label {
             display: block;
-            margin-bottom: .5rem;
+            margin-bottom: 0.5rem;
+            font-size: 13px;
             font-weight: 600;
-            color: #343a40;
+            letter-spacing: 0.4px;
+            color: var(--nav-muted);
+            transition: color 0.25s;
         }
 
-        .review-input,
-        .review-textarea {
-            border: 1.5px solid #dee2e6;
-            border-radius: 10px;
-            padding: .7rem 1rem;
-            transition: border-color .2s, box-shadow .2s;
+        .review-group:focus-within .review-label {
+            color: var(--nav-secondary);
         }
 
-        .review-input:focus,
-        .review-textarea:focus {
-            border-color: #0d6efd;
-            box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .15);
+        /* specificity أعلى لتغلب على Bootstrap form-control */
+        .review-card .review-input,
+        .review-card .review-textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-family: inherit;
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s, transform 0.25s;
+        }
+
+        .review-card .review-input::placeholder,
+        .review-card .review-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .review-card .review-input:focus,
+        .review-card .review-textarea:focus {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.09);
+            border-color: var(--nav-secondary);
+            box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.15), 0 0 24px rgba(0, 212, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .review-card .review-input.is-invalid,
+        .review-card .review-textarea.is-invalid {
+            border-color: #ff5c7a;
+            box-shadow: 0 0 0 4px rgba(255, 92, 122, 0.15);
+            background-image: none;
         }
 
         .review-textarea {
@@ -76,18 +131,42 @@
         }
 
         .review-error {
-            margin-top: .35rem;
-            font-size: .85rem;
-            color: #dc3545;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 0.5rem;
+            padding: 9px 12px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #ffb3c0;
+            background: rgba(255, 92, 122, 0.1);
+            border: 1px solid rgba(255, 92, 122, 0.3);
+            border-radius: 10px;
+            animation: revShake 0.4s;
+        }
+
+        .review-error::before {
+            content: "!";
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            display: grid;
+            place-items: center;
+            margin-top: 1px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #fff;
+            background: #ff5c7a;
+            border-radius: 50%;
         }
 
         /* ---------- Stars ---------- */
         .review-rating-box {
             display: inline-block;
-            padding: .6rem 1rem;
-            background: #f8f9fa;
-            border: 1.5px solid #e9ecef;
-            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
         }
 
         .star-rating {
@@ -102,10 +181,10 @@
 
         .star-rating label {
             font-size: 2.1rem;
-            color: #dee2e6;
-            cursor: pointer;
             line-height: 1;
-            transition: color .15s, transform .15s;
+            color: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: color 0.15s, transform 0.15s, text-shadow 0.15s;
         }
 
         .star-rating label:hover {
@@ -115,25 +194,18 @@
         .star-rating label:hover,
         .star-rating label:hover~label,
         .star-rating input:checked~label {
-            color: #ffc107;
+            color: #fbbf24;
+            text-shadow: 0 0 14px rgba(251, 191, 36, 0.6);
         }
 
         /* ---------- Actions ---------- */
         .review-actions {
             display: flex;
             justify-content: flex-end;
-            gap: .6rem;
-            padding-top: 1rem;
-            border-top: 1px solid #f1f3f5;
-        }
-
-        .review-actions {
-            display: flex;
-            justify-content: flex-end;
             gap: 12px;
             margin-top: 24px;
             padding-top: 20px;
-            border-top: 1px solid #f0f1f3;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         /* نفس الحجم للزرين */
@@ -141,65 +213,60 @@
             min-width: 130px;
             padding: 12px 24px;
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             font-family: inherit;
             line-height: 1.2;
             text-align: center;
             border: none;
-            border-radius: 10px;
+            border-radius: 14px;
             cursor: pointer;
-            transition: transform .15s, box-shadow .15s, background .2s, color .2s;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.25s, color 0.25s;
         }
 
         /* Submit */
         .review-btn-submit {
             color: #fff;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(90deg, var(--nav-primary), var(--nav-secondary), var(--nav-accent), var(--nav-primary));
+            background-size: 300% 100%;
+            box-shadow: 0 8px 24px rgba(124, 92, 255, 0.4);
+            animation: navFlow 6s linear infinite;
         }
 
         .review-btn-submit:hover {
-            opacity: 1;
-            transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgba(102, 126, 234, .4);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 212, 255, 0.4);
         }
 
         .review-btn-submit:active {
-            transform: scale(.97);
-            box-shadow: none;
+            transform: scale(0.97);
         }
-
-        .page-actions {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 18px; 
-        }
-
-
 
         /* Cancel */
         .btn-cancel {
-            color: #4b5563;
-            background: #fff;
-            box-shadow: inset 0 0 0 1.5px #d1d5db;
+            color: var(--nav-text);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
         }
 
         .btn-cancel:hover {
-            color: #1f2937;
-            background: #f3f4f6;
-            box-shadow: inset 0 0 0 1.5px #9ca3af;
-            opacity: 1;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 0 1.5px var(--nav-secondary), 0 0 22px rgba(0, 212, 255, 0.25);
+            transform: translateY(-2px);
         }
 
         .btn-cancel:active {
-            transform: scale(.97);
+            transform: scale(0.97);
         }
 
         .review-btn-submit:focus-visible,
         .btn-cancel:focus-visible {
-            outline: 3px solid rgba(102, 126, 234, .35);
-            outline-offset: 2px;
+            outline: 2px solid var(--nav-secondary);
+            outline-offset: 3px;
         }
 
+        /* ---------- زر الرجوع ---------- */
         .btn-back {
             display: inline-flex;
             align-items: center;
@@ -208,11 +275,12 @@
             font-size: 14px;
             font-weight: 600;
             font-family: inherit;
-            color: #4f46e5;
+            color: var(--nav-text);
             text-decoration: none;
-            background: #eef0ff;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
             border-radius: 999px;
-            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+            transition: background 0.25s, box-shadow 0.25s, transform 0.2s;
         }
 
         .btn-back .arrow {
@@ -223,14 +291,17 @@
             height: 32px;
             font-size: 16px;
             color: #fff;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--nav-primary), var(--nav-accent));
             border-radius: 50%;
+            box-shadow: 0 4px 14px rgba(124, 92, 255, 0.5);
             transition: transform 0.2s;
         }
 
         .btn-back:hover {
-            background: #e0e3ff;
-            box-shadow: 0 6px 14px rgba(102, 126, 234, 0.25);
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 0 1.5px var(--nav-secondary), 0 0 22px rgba(0, 212, 255, 0.25);
+            transform: translateY(-1px);
         }
 
         .btn-back:hover .arrow {
@@ -242,11 +313,44 @@
         }
 
         .btn-back:focus-visible {
-            outline: 3px solid rgba(102, 126, 234, 0.35);
-            outline-offset: 2px;
+            outline: 2px solid var(--nav-secondary);
+            outline-offset: 3px;
+        }
+
+        /* ---------- الحركات ---------- */
+        @keyframes revRise {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes revShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
         }
 
         @media (max-width: 480px) {
+            .review-card-body {
+                padding: 1.4rem 1.1rem;
+            }
+
             .review-actions {
                 flex-direction: column-reverse;
             }

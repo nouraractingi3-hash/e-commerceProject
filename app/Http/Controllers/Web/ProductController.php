@@ -41,7 +41,7 @@ class ProductController extends Controller
     public function store(StoreProductRequest $request)
     {
         $product = $this->productService->createProduct($request->validated());
-        return view('products.index', compact('product'));
+        return redirect()->route('products.index')->with('success', 'Product created successfully.');
     }
 
     public function edit(Product $product)
@@ -55,7 +55,7 @@ class ProductController extends Controller
     public function update(UpdateProductRequest $request, Product $product)
     {
         $product = $this->productService->updateProduct($product, $request->validated());
-        return view('products.index', compact('product'));
+        return redirect()->route('products.index')->with('success', 'Product updated');
     }
 
     public function destroy(Product $product)

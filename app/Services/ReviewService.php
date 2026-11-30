@@ -4,14 +4,17 @@ namespace App\Services;
 
 use App\Models\Product;
 use App\Models\Review;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class ReviewService
 {
-    public function index(Product $product)
+    public function index(User $user)
     {
-        $reviews = $product->reviews()->get();
-        return $reviews;
+        return $user->reviews()
+            ->with('product.category')
+            ->latest()
+            ->paginate(5);
     }
 
     public function store(array $data, Product $product)

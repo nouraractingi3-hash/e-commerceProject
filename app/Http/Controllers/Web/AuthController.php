@@ -42,9 +42,10 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function logout(Request $request){
+    public function logout(Request $request)
+    {
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('showLogin'); 
+        return redirect()->route('showLogin');
     }
 }
