@@ -16,7 +16,7 @@ class ReviewResource extends JsonResource
     {
         return [
             'title' => $this->title,
-            'product' => $this->product->name,
+            'reviewable_type' => $this->reviewable_type,
             'user' => $this->user->name,
             'rating' => $this->rating,
             'comment' => $this->comment,

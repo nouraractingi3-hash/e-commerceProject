@@ -230,29 +230,47 @@
     </div>
 
     <div class="form-card">
-        <form action="{{ route('categories.store') }}" method="post">
+        <form action="{{ route('categories.store') }}" method="post"
+            enctype="multipart/form-data">
             @csrf
 
             <div class="field">
-                <label for="name">Name</label>
-                <input type="text" name="name" id="name" class="@error('name') invalid @enderror" autofocus>
-                @error('name')
-                    <p class="error">{{ $message }}</p>
-                @enderror
-            </div>
+            <label for="name">Name</label>
+            <input type="text" name="name" id="name" class="@error('name') invalid @enderror" autofocus>
+            @error('name')
+                <p class="error">{{ $message }}</p>
+            @enderror
+    </div>
 
-            <div class="field">
-                <label for="description">Description</label>
-                <textarea name="description" id="description" maxlength="255" class="@error('description') invalid @enderror" required>{{ old('description') }}</textarea>
-                @error('description')
-                    <p class="error">{{ $message }}</p>
-                @enderror
-            </div>
+    <div class="field">
+        <label for="description">Description</label>
+        <textarea name="description" id="description" maxlength="255" class="@error('description') invalid @enderror" required>{{ old('description') }}</textarea>
+        @error('description')
+            <p class="error">{{ $message }}</p>
+        @enderror
+    </div>
 
-            <div class="form-actions">
-                <button type="submit" class="btn">Save Category</button>
-                <a href="{{ route('categories.index') }}" class="btn btn-cancel">Cancel</a>
-            </div>
-        </form>
+    <div class="field">
+        <label for="cv">CV (PDF or Word, max 2 MB)</label>
+        <input type="file" id="cv" name="cv" class="{{ $errors->has('cv') ? 'invalid' : '' }}">
+        @error('cv')
+            <div class="error">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="field">
+        <label for="github_url">GitHub URL (optional)</label>
+        <input type="url" id="github_url" name="github_url" value="{{ old('github_url') }}"
+            placeholder="https://github.com/username" class="{{ $errors->has('github_url') ? 'invalid' : '' }}">
+        @error('github_url')
+            <div class="error">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn">Save Category</button>
+        <a href="{{ route('categories.index') }}" class="btn btn-cancel">Cancel</a>
+    </div>
+    </form>
     </div>
 @endsection

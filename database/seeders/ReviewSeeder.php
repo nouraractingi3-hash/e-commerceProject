@@ -14,19 +14,20 @@ class ReviewSeeder extends Seeder
     public function run(): void
     {
         $reviews = [
-            ['product_id' => 1, 'user_id' => 1, 'rating' => 5, 'comment' => 'Excellent product!' , 'title' => 'Great!'],
-            ['product_id' => 2, 'user_id' => 2, 'rating' => 4, 'comment' => 'Very good quality.', 'title' => 'Good'],
-            ['product_id' => 3, 'user_id' => 3, 'rating' => 3, 'comment' => 'Average experience.', 'title' => 'Average'],
-            ['product_id' => 1, 'user_id' => 1, 'rating' => 2, 'comment' => 'Not satisfied with the product.', 'title' => 'Disappointing'],
+            ['user_id' => 1, 'rating' => 5, 'comment' => 'Excellent product!' , 'title' => 'Great!' , 'reviewable_id' => 1, 'reviewable_type' => 'product'],
+            ['user_id' => 2, 'rating' => 4, 'comment' => 'Very good quality.', 'title' => 'Good', 'reviewable_id' => 2, 'reviewable_type' => 'product'],
+            ['user_id' => 3, 'rating' => 3, 'comment' => 'Average experience.', 'title' => 'Average', 'reviewable_id' => 3, 'reviewable_type' => 'product'],
+            ['user_id' => 1, 'rating' => 2, 'comment' => 'Not satisfied with the product.', 'title' => 'Disappointing', 'reviewable_id' => 1, 'reviewable_type' => 'product'],
         ];
 
         foreach ($reviews as $review) {
             Review::create([
-                'product_id' => $review['product_id'],
                 'user_id' => $review['user_id'],
                 'rating' => $review['rating'],
                 'comment' => $review['comment'],
                 'title' => $review['title'],
+                'reviewable_id' => $review['reviewable_id'],
+                'reviewable_type' => $review['reviewable_type'],
             ]);
         }
     }

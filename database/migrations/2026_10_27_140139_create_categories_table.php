@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            // $table->string('cv');
+            // $table->string('github_url');
             $table->text('description');
             $table->timestamps();
         });

@@ -15,10 +15,9 @@ class CategoryResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'category' => [
-                'name' => $this->name,
-                'description' => $this->description,
-            ]
+            'name' => $this->name,
+            'description' => $this->description,
+            'cover'     => $this->getFirstMediaUrl('cover'),
         ];
     }
 }

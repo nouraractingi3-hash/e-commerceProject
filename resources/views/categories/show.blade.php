@@ -160,6 +160,36 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
+        .file-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .link-chip {
+            display: inline-block;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #67e8f9;
+            text-decoration: none;
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.35);
+            border-radius: 999px;
+            transition: background 0.25s, box-shadow 0.25s, transform 0.2s;
+        }
+
+        .link-chip:hover {
+            background: rgba(0, 212, 255, 0.18);
+            box-shadow: inset 0 0 0 1px var(--nav-secondary), 0 0 18px rgba(0, 212, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .muted {
+            color: var(--nav-muted);
+            opacity: 0.8;
+        }
+
         tr:last-child td {
             border-bottom: none;
         }
@@ -260,6 +290,34 @@
                     @endforelse
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    <div class="detail">
+        <div class="label">CV</div>
+        <div class="value">
+            @if ($category->cv)
+                <div class="file-links">
+                    <a href="{{ asset('storage/' . $category->cv) }}" target="_blank" rel="noopener" class="link-chip">View
+                        CV</a>
+                    <a href="{{ asset('storage/' . $category->cv) }}" download class="link-chip">Download</a>
+                </div>
+            @else
+                <span class="muted">No CV uploaded</span>
+            @endif
+        </div>
+    </div>
+
+    <div class="detail">
+        <div class="label">GitHub</div>
+        <div class="value">
+            @if ($category->github_url)
+                <a href="{{ $category->github_url }}" target="_blank" rel="noopener noreferrer" class="link-chip">
+                    {{ preg_replace('#^https?://(www\.)?#', '', rtrim($category->github_url, '/')) }} ↗
+                </a>
+            @else
+                <span class="muted">Not provided</span>
+            @endif
         </div>
     </div>
 @endsection

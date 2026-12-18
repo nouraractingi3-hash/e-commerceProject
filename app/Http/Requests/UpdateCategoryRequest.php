@@ -15,7 +15,7 @@ class UpdateCategoryRequest extends FormRequest
         return true;
     }
 
-    
+
 
     /**
      * Get the validation rules that apply to the request.
@@ -27,6 +27,7 @@ class UpdateCategoryRequest extends FormRequest
         return [
             'name' => ['sometimes', 'string', 'max:255'],
             'description' => ['sometimes', 'string'],
+            'cover' => 'sometimes|image|mimes:jpeg,png,jpg,webp|max:2048',
         ];
     }
 }

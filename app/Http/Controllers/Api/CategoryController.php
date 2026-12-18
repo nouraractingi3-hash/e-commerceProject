@@ -52,7 +52,7 @@ class CategoryController extends Controller
      */
     public function update(UpdateCategoryRequest $request, Category $category)
     {
-        $category->update($request->validated());
+        $category = $this->categoryService->updateCategory($category, $request->validated());
         return response()->json([
             'message' => 'Category updated successfully',
             'data'    => new CategoryResource($category),

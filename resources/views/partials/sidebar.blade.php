@@ -97,5 +97,10 @@
                 🗂️ Categories
             </a>
         </li>
+        <li>
+            <a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">
+                🧾 Orders
+            </a>
+        </li>
     </ul>
 </aside>

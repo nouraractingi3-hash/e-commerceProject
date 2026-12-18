@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\ProductService;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -32,7 +33,7 @@ class ProductController extends Controller
         $product->load('category');
 
         $myReview = $product->reviews()
-            ->where('user_id', auth()->id())
+            ->where('user_id', Auth::id())
             ->first();
 
         return view('products.show', compact('product', 'myReview'));

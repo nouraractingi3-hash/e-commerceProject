@@ -18,7 +18,6 @@ return new class extends Migration
             $table->decimal('price_now', 10, 2);
             $table->text('description');
             $table->integer('quantity')->default(0);
-            $table->string('image');
             $table->timestamps();
         });
     }
@@ -28,6 +27,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('products');
     }
 };

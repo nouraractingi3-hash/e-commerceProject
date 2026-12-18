@@ -8,9 +8,12 @@ use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Http\Resources\ProductResource;
 use App\Services\ProductService;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class ProductController extends Controller
+class ProductController extends Controller implements HasMedia
 {
+    use InteractsWithMedia;
     public function __construct(protected ProductService $productService) {}
     /**
      * Display a listing of the resource.
@@ -29,7 +32,6 @@ class ProductController extends Controller
      */
     public function store(StoreProductRequest $request)
     {
-
         $product = $this->productService->createProduct($request->validated());
         return response()->json([
             'message' => 'Product created successfully',
@@ -42,6 +44,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
+        $product->load(['category', 'reviews']);
         return response()->json([
             'message' => 'Product retrieved successfully',
             'Products'    => new ProductResource($product),

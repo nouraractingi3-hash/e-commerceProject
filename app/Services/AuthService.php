@@ -28,7 +28,7 @@ class AuthService
         if (!$user || !Hash::check($data['password'], $user->password)) {
             return false;
         }
-        $token = $user->createToken('auth_token')->plainTextToken;
+        $token = $user->createToken('auth_token',  ['server:update'])->plainTextToken;
         return [
             'user' => $user,
             'token' => $token,

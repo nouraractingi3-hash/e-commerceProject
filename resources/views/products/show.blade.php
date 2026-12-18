@@ -262,6 +262,94 @@
             color: #fff;
         }
 
+        .slider {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            background: #f3f4f6;
+            border-radius: 14px;
+        }
+
+        .slides {
+            display: flex;
+            height: 100%;
+            transition: transform 0.35s ease;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* الأسهم */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 3px;
+            font-size: 26px;
+            line-height: 1;
+            color: #1f2937;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transform: translateY(-50%);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .slider-btn:hover {
+            background: #fff;
+        }
+
+        .slider-btn:active {
+            transform: translateY(-50%) scale(0.92);
+        }
+
+        .slider-btn.prev {
+            left: 10px;
+        }
+
+        .slider-btn.next {
+            right: 10px;
+        }
+
+        /* النقاط */
+        .slider-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            padding: 0;
+            background: rgba(255, 255, 255, 0.6);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .dot.active {
+            background: #fff;
+            transform: scale(1.3);
+        }
+
         .stars {
             font-size: 22px;
             letter-spacing: 2px;
@@ -351,9 +439,39 @@
     </div>
 
     <div class="product-card">
+        @php
+            $images = collect();
+
+            if ($thumb = $product->getFirstMediaUrl('thumbnail')) {
+                $images->push($thumb);
+            }
+
+            foreach ($product->getMedia('gallery') as $media) {
+                $images->push($media->getUrl());
+            }
+        @endphp
+
         <div class="product-image">
-            @if ($product->image)
-                <img src="{{ asset($product->image) }}" alt="{{ $product->name }}">
+            @if ($images->isNotEmpty())
+                <div class="slider">
+                    <div class="slides" id="slides">
+                        @foreach ($images as $url)
+                            <img src="{{ $url }}" alt="{{ $product->name }}" class="slide">
+                        @endforeach
+                    </div>
+
+                    @if ($images->count() > 1)
+                        <button type="button" class="slider-btn prev" id="prevBtn" aria-label="Previous">‹</button>
+                        <button type="button" class="slider-btn next" id="nextBtn" aria-label="Next">›</button>
+
+                        <div class="slider-dots" id="dots">
+                            @foreach ($images as $i => $url)
+                                <button type="button" class="dot {{ $i === 0 ? 'active' : '' }}"
+                                    data-index="{{ $i }}" aria-label="Image {{ $i + 1 }}"></button>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
             @else
                 <div class="image-empty">📦</div>
             @endif
@@ -408,6 +526,51 @@
             </a>
         @endif
     </div>
+
+    @push('scripts')
+        <script>
+            (function() {
+                const slides = document.getElementById('slides');
+                if (!slides) return;
+
+                const total = slides.children.length;
+                const dots = document.querySelectorAll('#dots .dot');
+                const prev = document.getElementById('prevBtn');
+                const next = document.getElementById('nextBtn');
+                let current = 0;
+
+                function go(index) {
+                    current = (index + total) % total; // بيلف من الآخر للأول
+                    slides.style.transform = 'translateX(-' + (current * 100) + '%)';
+                    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+                }
+
+                if (prev) prev.addEventListener('click', () => go(current - 1));
+                if (next) next.addEventListener('click', () => go(current + 1));
+                dots.forEach(d => d.addEventListener('click', () => go(Number(d.dataset.index))));
+
+                // أسهم الكيبورد
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') go(current - 1);
+                    if (e.key === 'ArrowRight') go(current + 1);
+                });
+
+                // السحب بالموبايل
+                let startX = null;
+                slides.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                }, {
+                    passive: true
+                });
+                slides.addEventListener('touchend', (e) => {
+                    if (startX === null) return;
+                    const diff = e.changedTouches[0].clientX - startX;
+                    if (Math.abs(diff) > 40) go(current + (diff < 0 ? 1 : -1));
+                    startX = null;
+                });
+            })();
+        </script>
+    @endpush
 
 
 @endsection

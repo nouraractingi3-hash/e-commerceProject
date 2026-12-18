@@ -5,285 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
-    {{-- <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
-        }
-
-
-        .field select {
-            width: 100%;
-            padding: 14px 16px;
-            border: 1px solid #d1d5db;
-            border-radius: 10px;
-            background-color: #fff;
-            color: #374151;
-            font-size: 15px;
-            font-family: inherit;
-            outline: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 14px center;
-            padding-right: 45px;
-        }
-
-        .field select:focus {
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
-        }
-
-        .field select option {
-            padding: 12px;
-            color: #374151;
-        }
-
-        .field select.invalid {
-            border-color: #ef4444;
-        }
-
-
-
-        .experience-options {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 10px;
-        }
-
-        .experience-option {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .experience-option:has(input:checked) {
-            border-color: #6366f1;
-            background: #eef2ff;
-        }
-
-        .experience-option input {
-            accent-color: #6366f1;
-            width: 17px;
-            height: 17px;
-        }
-
-
-        .card {
-            width: 100%;
-            max-width: 400px;
-            background: #fff;
-            border-radius: 16px;
-            padding: 36px 32px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-        }
-
-        .card h1 {
-            text-align: center;
-            font-size: 26px;
-            color: #1f2937;
-            margin-bottom: 6px;
-        }
-
-        .card .subtitle {
-            text-align: center;
-            font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 28px;
-        }
-
-        .field {
-            margin-bottom: 18px;
-        }
-
-        .field label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 6px;
-        }
-
-        .field input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 15px;
-            border: 1.5px solid #d1d5db;
-            border-radius: 10px;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .field input:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
-        }
-
-        .field input.invalid {
-            border-color: #ef4444;
-        }
-
-        .skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .skill-option input {
-            position: absolute;
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .skill-option span {
-            display: inline-block;
-            padding: 8px 16px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #4b5563;
-            background: #fff;
-            border-radius: 999px;
-            box-shadow: inset 0 0 0 1.5px #d1d5db;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .skill-option input:checked+span {
-            color: #fff;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            box-shadow: none;
-        }
-
-        .skill-option input:focus-visible+span {
-            outline: 3px solid rgba(102, 126, 234, 0.35);
-            outline-offset: 2px;
-        }
-
-        .field select,
-        .field input[type="number"] {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 15px;
-            font-family: inherit;
-            color: #1f2937;
-            background: #fff;
-            border: 1.5px solid #d1d5db;
-            border-radius: 10px;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        /* سهم مخصص للـ select */
-        .field select {
-            appearance: none;
-            -webkit-appearance: none;
-            padding-right: 40px;
-            cursor: pointer;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 7.5l4.5 4.5 4.5-4.5' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 14px center;
-            background-size: 16px;
-        }
-
-        .field select:focus,
-        .field input[type="number"]:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
-        }
-
-        .field select.invalid,
-        .field input[type="number"].invalid {
-            border-color: #ef4444;
-        }
-
-        .field input[type="number"]::placeholder {
-            color: #9ca3af;
-        }
-
-        /* ظهور ناعم لحقل السنوات */
-        .years-field {
-            animation: slideDown 0.25s ease;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .error {
-            color: #ef4444;
-            font-size: 13px;
-            margin-top: 5px;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            font-size: 16px;
-            font-weight: 600;
-            color: #fff;
-            background: #667eea;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
-        }
-
-        button:hover {
-            background: #5a67d8;
-        }
-
-        button:active {
-            transform: scale(0.98);
-        }
-
-        .switch {
-            text-align: center;
-            font-size: 14px;
-            color: #6b7280;
-            margin-top: 20px;
-        }
-
-        .switch a {
-            color: #667eea;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .switch a:hover {
-            text-decoration: underline;
-        }
-    </style> --}}
-
-
 
     <style>
         @property --angle {
@@ -901,19 +622,10 @@
             @csrf
 
             <div class="field">
-                <label for="first_name">first_name</label>
-                <input type="text" name="first_name" id="first_name" value="{{ old('first_name') }}"
-                    class="@error('first_name') invalid @enderror">
-                @error('first_name')
-                    <p class="error">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="field">
-                <label for="last_name">last_name</label>
-                <input type="text" name="last_name" id="last_name" value="{{ old('last_name') }}"
-                    class="@error('last_name') invalid @enderror">
-                @error('last_name')
+                <label for="name">Name</label>
+                <input type="text" name="name" id="name" value="{{ old('name') }}"
+                    class="@error('name') invalid @enderror">
+                @error('name')
                     <p class="error">{{ $message }}</p>
                 @enderror
             </div>
@@ -928,7 +640,7 @@
             </div>
 
 
-            <div class="field">
+            {{-- <div class="field">
                 <label for="position">Position</label>
 
                 <select name="position" id="position">
@@ -950,9 +662,9 @@
                 @error('position')
                     <p class="error">{{ $message }}</p>
                 @enderror
-            </div>
+            </div> --}}
 
-            <div class="field">
+            {{-- <div class="field">
                 <label for="has_experience">Has experience?</label>
                 <select name="has_experience" id="has_experience" required
                     class="@error('has_experience') invalid @enderror"
@@ -1024,7 +736,7 @@
                 @error('phone')
                     <p class="error">{{ $message }}</p>
                 @enderror
-            </div>
+            </div> --}}
 
             <div class="field">
                 <label for="password">Password</label>
@@ -1050,7 +762,7 @@
                 @endforeach
             </div>
 
-            <div class="field">
+            {{-- <div class="field">
                 <label for="password_confirmation">Confirm Password</label>
                 <div class="password-wrap">
                     <input type="password" name="password_confirmation" id="password_confirmation">
@@ -1071,7 +783,7 @@
 
                 @error('password_confirmation')
                     <div class="error">{{ $message }}</div>
-                @enderror
+                @enderror --}}
 
                 <button type="submit">Register</button>
         </form>

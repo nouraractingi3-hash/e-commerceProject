@@ -19,8 +19,16 @@ class ProductResource extends JsonResource
             'name'          => $this->name,
             'description'   => $this->description,
             'quantity'      => $this->quantity,
-            'image'    => $this->image,
-            'category_name' => $this->category->name,
+            'price_now'     => $this->price_now,
+            'category'      => new CategoryResource($this->whenLoaded('category')), //whenloaded
+            'reviews'       => ReviewResource::collection($this->whenLoaded('reviews')),
+            'thumbnail'     => $this->getFirstMediaUrl('thumbnail'),
+            'gallery'       => $this->getMedia('gallery')->map(fn($media) => [
+                'id'  => $media->id,
+                'url' => $media->getUrl(),
+            ])
+            // 'gallery'       => MediaResource::collection($this->whenLoaded('media')),
+
         ];
     }
 }

@@ -200,6 +200,24 @@
             border-radius: 999px;
         }
 
+        .cell-name {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .cell-name .thumb,
+        .cell-name .thumb-empty {
+            flex-shrink: 0;
+        }
+
+        .thumb,
+        .thumb-empty {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+        }
+
         .no-products {
             font-size: 13px;
             color: var(--nav-muted);
@@ -296,7 +314,17 @@
             <tbody>
                 @forelse ($categories as $category)
                     <tr>
-                        <td class="name">{{ $category->name }}</td>
+                        <td>
+                            <div class="cell-name">
+                                @if ($category->cover_url)
+                                    <img src="{{ $category->cover_url }}" alt="{{ $category->name }}" class="thumb">
+                                @else
+                                    <div class="thumb-empty">🗂️</div>
+                                @endif
+
+                                <span class="name">{{ $category->name }}</span>
+                            </div>
+                        </td>
                         <td class="desc">{{ Str::limit($category->description, 60) }}</td>
                         <td>
                             @forelse ($category->products as $product)

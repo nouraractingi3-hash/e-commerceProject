@@ -24,7 +24,7 @@ class CategoryController extends Controller
 
     public function store(StoreCategoryRequest $request)
     {
-        $category = $this->categoryService->createCategory($request->validated());
+        $this->categoryService->createCategory($request->validated());
         return redirect()->route('categories.index');
     }
 
@@ -40,7 +40,7 @@ class CategoryController extends Controller
 
     public function update(StoreCategoryRequest $request, Category $category)
     {
-        $category = $this->categoryService->updateCategory($category ,$request->validated());
+        $category = $this->categoryService->updateCategory($category, $request->validated());
         return redirect()->route('categories.index');
     }
 

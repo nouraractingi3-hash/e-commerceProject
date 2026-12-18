@@ -222,6 +222,28 @@
             transition: background 0.2s;
         }
 
+        .breakdown {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .breakdown span {
+            padding: 3px 10px;
+            font-size: 12px;
+            color: var(--nav-muted);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .breakdown strong {
+            margin-left: 4px;
+            color: var(--nav-secondary);
+        }
+
         .review-item:hover {
             background: rgba(255, 255, 255, 0.04);
         }
@@ -316,40 +338,7 @@
                 <div class="value">{{ $productsCount }}</div>
             </div>
         </a>
-
-        @auth
-            <a href="{{ route('reviews.index') }}" class="stat-card">
-                <div class="stat-icon amber">⭐</div>
-                <div>
-                    <div class="label">Your Reviews</div>
-                    <div class="value">{{ $reviewsCount }}</div>
-                </div>
-            </a>
-        @endauth
     </section>
 
-    <section class="panel">
-        <h2>Your Latest Reviews</h2>
 
-        <ul class="review-list">
-            @forelse ($latestReviews as $review)
-                <li class="review-item">
-                    <div>
-                        <div class="product">{{ $review->product->name }}</div>
-                        @if ($review->comment)
-                            <div class="comment">{{ Str::limit($review->comment, 70) }}</div>
-                        @endif
-                    </div>
-
-                    <div class="stars" title="{{ $review->rating }}/5">
-                        @for ($i = 1; $i <= 5; $i++)
-                            <span class="{{ $i <= $review->rating ? 'on' : 'off' }}">★</span>
-                        @endfor
-                    </div>
-                </li>
-            @empty
-                <li class="empty">No reviews yet</li>
-            @endforelse
-        </ul>
-    </section>
 @endsection

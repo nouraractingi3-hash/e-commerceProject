@@ -13,16 +13,21 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        $user = $request->user(); 
+        $user = $request->user();
+
+        // ['product' => 4, 'order' => 2]
+        $reviewCounts = $user
+            ? $user->reviews()
+            ->selectRaw('reviewable_type, COUNT(*) as total')
+            ->groupBy('reviewable_type')
+            ->pluck('total', 'reviewable_type')
+            : collect();
 
         return view('dashboard.index', [
-            'user'            => $user,
-            'productsCount'   => Product::count(),
-            'categoriesCount' => Category::count(),
-            'reviewsCount'    => $user ? $user->reviews()->count() : 0,
-            'latestReviews'   => $user
-                ? $user->reviews()->with('product')->latest()->take(5)->get()
-                : collect(),
+            'user'                => $user,
+            'productsCount'       => Product::count(),
+            'categoriesCount'     => Category::count(),
+            'reviewsCount'        => $reviewCounts->sum(),
         ]);
     }
 }

@@ -307,12 +307,12 @@
     </style>
 @endpush
 
+
 @section('content')
     <div class="page-header">
         <h1>Products</h1>
         <a href="{{ route('products.create') }}" class="btn">+ Add Product</a>
     </div>
-
     @if (session('success'))
         <div class="alert-success">{{ session('success') }}</div>
     @endif
@@ -332,8 +332,8 @@
                 @forelse ($products as $product)
                     <tr>
                         <td>
-                            @if ($product->image)
-                                <img src="{{ asset($product->image) }}" alt="{{ $product->name }}" class="thumb">
+                            @if ($product->thumbnail_url)
+                                <img src="{{ $product->thumbnail_url }}" alt="{{ $product->name }}" class="thumb">
                             @else
                                 <div class="thumb-empty">📦</div>
                             @endif
