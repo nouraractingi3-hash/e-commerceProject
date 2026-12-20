@@ -33,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
             'user' => 'App\Models\User',
             'product' => 'App\Models\Product',
             'order' => 'App\Models\Order',
+            'category' => 'App\Models\Category',
         ]);
     }
 }
