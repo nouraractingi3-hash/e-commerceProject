@@ -249,40 +249,6 @@
             </div>
 
             <div class="field">
-                <label>Products</label>
-
-                <div id="items">
-                    @foreach ($rows as $i => $row)
-                        <div class="item-row">
-                            <select name="items[{{ $i }}][product_id]" class="item-product" required>
-                                <option value="">Select a product</option>
-                                @foreach ($products as $product)
-                                    <option value="{{ $product->id }}" data-price="{{ $product->price_now }}"
-                                        {{ ($row['product_id'] ?? '') == $product->id ? 'selected' : '' }}>
-                                        {{ $product->name }} — ${{ number_format($product->price_now, 2) }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            <input type="number" name="items[{{ $i }}][quantity]"
-                                value="{{ $row['quantity'] ?? 1 }}" min="1" class="item-qty" required>
-                            <button type="button" class="row-remove" aria-label="Remove">✕</button>
-                        </div>
-                    @endforeach
-                </div>
-
-                <button type="button" class="btn-ghost" id="addItem">+ Add product</button>
-
-                @error('items')
-                    <p class="error">{{ $message }}</p>
-                @enderror
-                @foreach ($errors->get('items.*') as $messages)
-                    @foreach ($messages as $message)
-                        <p class="error">{{ $message }}</p>
-                    @endforeach
-                @endforeach
-            </div>
-
-            <div class="field">
                 <label for="coupon_code">Coupon code (optional)</label>
                 <input type="text" name="coupon_code" id="coupon_code" value="{{ old('coupon_code') }}"
                     class="@error('coupon_code') invalid @enderror" placeholder="SAVE10">
@@ -303,21 +269,6 @@
             </div>
         </form>
     </div>
-
-    <template id="itemTemplate">
-        <div class="item-row">
-            <select name="items[__INDEX__][product_id]" class="item-product" required>
-                <option value="">Select a product</option>
-                @foreach ($products as $product)
-                    <option value="{{ $product->id }}" data-price="{{ $product->price_now }}">
-                        {{ $product->name }} — ${{ number_format($product->price_now, 2) }}
-                    </option>
-                @endforeach
-            </select>
-            <input type="number" name="items[__INDEX__][quantity]" value="1" min="1" class="item-qty" required>
-            <button type="button" class="row-remove" aria-label="Remove">✕</button>
-        </div>
-    </template>
 @endsection
 
 @push('scripts')

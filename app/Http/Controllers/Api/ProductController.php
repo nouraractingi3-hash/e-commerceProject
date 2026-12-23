@@ -21,9 +21,8 @@ class ProductController extends Controller implements HasMedia
     public function index()
     {
         $products = $this->productService->allProducts();
-        return response()->json([
+        return ProductResource::collection($products)->additional([
             'message' => 'Products retrieved successfully',
-            'Products'    => ProductResource::collection($products),
         ]);
     }
 

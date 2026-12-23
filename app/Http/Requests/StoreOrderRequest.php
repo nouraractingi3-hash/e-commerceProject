@@ -32,11 +32,15 @@ class StoreOrderRequest extends FormRequest
         return [
             'user_id' => 'required|exists:users,id',
             'address_id' => 'required|exists:addresses,id',
-            'coupon_id' => 'required|exists:coupons,id',
-            'coupon_code' => 'required|string|max:25',
-            'subtotal' => 'required|numeric|min:0',
-            'discount_amount' => 'required|numeric|min:0',
-            'total' => 'required|numeric|min:0',
+            'coupon_id' => 'nullable|exists:coupons,id',
+            'coupon_code' => 'nullable|string|max:25',
+            'subtotal' => 'nullable|numeric|min:0',
+            'discount_amount' => 'nullable|numeric|min:0',
+            'total' => 'nullable|numeric|min:0',
+            'products' => 'required|array',
+            'product.*' => 'required|exists:products,id',
+            'product.*.quantity' => 'required|integer|min:1',
+            'product.*.price' => 'required|numeric|min:1',
         ];
     }
 }

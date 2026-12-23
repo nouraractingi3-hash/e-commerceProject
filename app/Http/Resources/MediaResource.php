@@ -14,6 +14,11 @@ class MediaResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'collection_name' => $this->collection_name,
+            'file_name' => $this->file_name ,
+            'url' => $this->getUrl(),
+        ];
     }
 }

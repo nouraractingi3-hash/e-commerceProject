@@ -64,8 +64,6 @@ class ReviewController extends Controller
      */
     public function update(UpdateReviewRequest $request, Review $review)
     {
-        // Gate::authorize('update', $review);
-
         $Review = $this->reviewService->update($review, $request->validated());
 
         return response()->json([

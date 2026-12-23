@@ -16,9 +16,11 @@ class LoginResource extends JsonResource
     {
         return [
             'user' => [
+                'id' => $this['user']->id,
                 'name'  => $this['user']->name,
                 'email' => $this['user']->email,
             ],
+            // 'user' => UserResource::collection($this->whenLoaded('user')) ,
             'token' => $this['token'],
         ];
     }

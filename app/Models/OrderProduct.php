@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['order_id', 'product_id', 'quantity', 'price'])]
 class OrderProduct extends Model
 {
-    public $table = 'order_products';
+    public $table = 'order_product';
 
     public function order()
     {

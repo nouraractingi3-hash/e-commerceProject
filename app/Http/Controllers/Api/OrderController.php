@@ -4,10 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreOrderRequest;
-use App\Http\Requests\UpdateOrderRequest;
+use App\Http\Resources\OrderResource;
 use App\Models\Order;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class OrderController extends Controller
 {
@@ -15,9 +16,8 @@ class OrderController extends Controller
     public function index()
     {
         $orders = $this->orderService->allOrders();
-        return response()->json([
-            'message' => 'Order retrieved successfully',
-            'Orders'    => $orders,
+        return OrderResource::collection($orders)->additional([
+            'message' => 'orders retrieved successfully',
         ]);
     }
 
@@ -26,24 +26,16 @@ class OrderController extends Controller
         $order = $this->orderService->createOrder($request->validated());
         return response()->json([
             'message' => 'Order created successfully',
-            'Orders'    => $order,
+            'Orders'    => new OrderResource($order),
         ]);
     }
 
     public function show(Order $order)
     {
+        Gate::authorize('view', $order);
         return response()->json([
             'message' => 'Order retrieved successfully',
-            'Orders'    => $order,
-        ]);
-    }
-
-    public function update(UpdateOrderRequest $request, Order $order)
-    {
-        $this->orderService->updateOrder($order, $request->validated());
-        return response()->json([
-            'message' => 'Order updated successfully',
-            'Orders'    => $order,
+            'Orders'    => new OrderResource($order),
         ]);
     }
 

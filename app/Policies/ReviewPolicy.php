@@ -4,17 +4,16 @@ namespace App\Policies;
 
 use App\Models\Review;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class ReviewPolicy
 {
-    public function before(User $user, string $ability): ?bool
+    public function before(User $user): ?bool
     {
         if ($user->is_admin) {
             return true;
         }
 
-        return null; //if its not admin, then check the other methods
+        return null;
     }
     /**
      * Determine whether the user can view any models.

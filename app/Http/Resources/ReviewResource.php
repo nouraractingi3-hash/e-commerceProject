@@ -17,7 +17,7 @@ class ReviewResource extends JsonResource
         return [
             'title' => $this->title,
             'reviewable_type' => $this->reviewable_type,
-            'user' => $this->user->name,
+            'user' => UserResource::make($this->whenLoaded('user')),
             'rating' => $this->rating,
             'comment' => $this->comment,
         ];

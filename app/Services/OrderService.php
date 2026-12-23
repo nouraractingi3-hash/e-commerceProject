@@ -15,12 +15,7 @@ class OrderService
     public function createOrder(array $data)
     {
         $order = Order::create($data);
-        return $order;
-    }
-
-    public function updateOrder(Order $order, array $data)
-    {
-        $order->update($data);
+        $order->products()->sync($data['products']);
         return $order;
     }
 

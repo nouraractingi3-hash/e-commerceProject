@@ -15,7 +15,7 @@ class UpdateReviewRequest extends FormRequest
      */
     public function authorize()
     {
-        return Gate::authorize('update' , 'review');
+        return Gate::authorize('update' , $this->route('review'));
     }
 
     /**
@@ -26,7 +26,7 @@ class UpdateReviewRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'reviewable_id' => 'sometimes|integer',
+            'reviewable_id' => 'sometimes|integer|exists:reviews,id',
             'reviewable_type' => ['sometimes', 'string', Rule::enum(ReviewableTypeEnum::class)],
             'rating' => 'sometimes|integer|between:1,5',
             'title' => 'sometimes|string|max:255',

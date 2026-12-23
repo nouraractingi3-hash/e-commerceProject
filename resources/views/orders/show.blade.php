@@ -128,13 +128,14 @@
         .btn-review {
             color: #fff;
             background: #2563EB;
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+            box-shadow: 0 8px 24px rgba(25, 38, 67, 0.22);
+            display: table;
+            margin: 16px 0 0 auto;
         }
 
         .btn-review:hover {
-            color: #1E293B;
             transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.22);
+            box-shadow: 0 12px 30px rgba(23, 74, 183, 0.22);
             background: #1D4ED8;
         }
 
@@ -291,20 +292,20 @@
 
         @keyframes tblRise {
             from {
-            opacity: 0;
-            transform: translateY(18px);
-        }
+                opacity: 0;
+                transform: translateY(18px);
+            }
 
             to {
-            opacity: 1;
-            transform: none;
-        }
+                opacity: 1;
+                transform: none;
+            }
         }
 
         @media (max-width: 600px) {
             .page-header h1 {
-            font-size: 22px;
-        }
+                font-size: 22px;
+            }
         }
     </style>
 @endpush
@@ -353,11 +354,12 @@
                     <div class="value">-</div>
                 @endif
             </div>
-            <a href="{{ route('orders.reviews.create', $order) }}" class="btn btn-review">Add Review</a>
+
         </div>
+        <a href="{{ route('orders.reviews.create', $order) }}" class="btn btn-review">Add Review</a>
     </div>
 
-    {{-- <div class="card">
+    <div class="card">
         <h2>Products</h2>
 
         <div class="table-scroll">
@@ -387,7 +389,7 @@
                                 </div>
                             </td>
                             <td>${{ number_format($product->price_now, 2) }}</td>
-                            <td>{{ $product->pivot->quantity }}</td>
+                            <td>{{ $product->quantity }}</td>
                             <td class="price">${{ number_format($product->price_now * $product->pivot->quantity, 2) }}
                             </td>
                         </tr>
@@ -417,5 +419,5 @@
                 <span>${{ number_format($order->total, 2) }}</span>
             </div>
         </div>
-    </div> --}}
+    </div>
 @endsection

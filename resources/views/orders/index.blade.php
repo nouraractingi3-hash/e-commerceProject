@@ -311,13 +311,6 @@
             <thead>
                 <tr>
                     <th>Username</th>
-                    <th>Address</th>
-                    {{-- <th>Products</th> --}}
-                    <th>Coupon</th>
-                    <th>Subtotal</th>
-                    <th>Discount</th>
-                    <th>Total</th>
-                    <th>Status</th>
                     <th>Date</th>
                     <th>Actions</th>
                 </tr>
@@ -327,28 +320,7 @@
                 @forelse ($orders as $order)
                     <tr>
                         <td class="name">{{ $order->user->name }}</td>
-                        <td class="desc">{{ $order->address->city ?? '-' }}</td>
 
-                        {{-- <td>
-                            @foreach ($order->products as $product)
-                                <span class="tag">{{ $product->name }}</span>
-                            @endforeach
-                        </td> --}}
-                        <td>
-                            @if ($order->coupon_code)
-                                <span class="tag">{{ $order->coupon_code }}</span>
-                            @else
-                                <span class="no-products">-</span>
-                            @endif
-                        </td>
-                        <td>${{ number_format($order->subtotal, 2) }}</td>
-                        <td>${{ number_format($order->discount_amount, 2) }}</td>
-                        <td class="price">${{ number_format($order->total, 2) }}</td>
-                        <td>
-                            <span class="badge {{ $order->status->value ?? $order->status }}">
-                                {{ ucfirst($order->status->value ?? $order->status) }}
-                            </span>
-                        </td>
                         <td>{{ $order->created_at->format('Y-m-d') }}</td>
                         <td>
                             <div class="actions">

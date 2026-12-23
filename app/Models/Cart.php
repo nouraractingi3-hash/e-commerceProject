@@ -15,6 +15,6 @@ class Cart extends Model
 
     public function cartProduct()
     {
-        return $this->belongsToMany(CartProduct::class, 'cart_products');
+        return $this->belongsToMany(CartProduct::class, 'cart_product');
     }
 }

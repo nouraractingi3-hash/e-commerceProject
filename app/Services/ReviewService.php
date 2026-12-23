@@ -14,6 +14,7 @@ class ReviewService
     {
         return $product->reviews()
             ->latest()
+            ->with('user')
             ->paginate(5);
     }
 
@@ -21,16 +22,17 @@ class ReviewService
     {
         return $order->reviews()
             ->latest()
+            ->with('user')
             ->paginate(5);
     }
 
     public function store(Product|Order $reviewable, array $data): Review
     {
-        if ($reviewable->reviews()->where('user_id', Auth::id())->exists()) {
-            throw ValidationException::withMessages([
-                'review' => 'You already reviewed this.',
-            ]);
-        }
+        // if ($reviewable->reviews()->where('user_id', Auth::id())->exists()) {
+        //     throw ValidationException::withMessages([
+        //         'review' => 'You already reviewed this.',
+        //     ]);
+        // }
         // (new Product())->getMorphClass();
 
         return $reviewable->reviews()->create([

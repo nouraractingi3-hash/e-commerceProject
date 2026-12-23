@@ -24,7 +24,8 @@ class OrderController extends Controller
     public function create()
     {
         $products = Product::query()->get();
-        return view('orders.create', compact('products'));
+        $addresses = Address::query()->get();
+        return view('orders.create', compact('products' , 'addresses'));
     }
 
     public function store(StoreOrderRequest $request)
